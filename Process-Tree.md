@@ -1,4 +1,4 @@
-The interactive process tree shows you a hierarchical view of all processes running on your system at the point of your snapshot. It ingests the `proc.csv` created by MemProcFS-Analyzer, which itself is an extracted process view from MemProcFS. Such a display is much more tangible than a process table, visualizing the relationships between all the processes in your snapshot.
+The interactive process tree `Get-ProcessTree.ps1` shows you a hierarchical view of all processes running on your system at the point of your snapshot. It ingests the `proc.csv` created by MemProcFS-Analyzer, which itself is an extracted process view from MemProcFS. Such a display is much more tangible than a process table, visualizing the relationships between all the processes in your snapshot.
 
 # The Process Tree
 ![image](https://user-images.githubusercontent.com/26429514/208427850-a32e3d12-332e-4d57-b780-1cb1293efb40.png)
@@ -10,7 +10,7 @@ Sometimes you will have processes where the parent process is not included in yo
 
 **Pro Tip:** Pressing Ctrl+C in the process tree copies all metadata of the selected entry to the clipboard in text form.
 
-## Viewing Process Details
+## Properties View
 You can view each entries details via two different methods.
 
 | Via Hover                                                                                                       | Via Double Click                                                                                                |
@@ -50,3 +50,7 @@ The root tag `Alert Messages` lists all these unusual occurences all in one plac
 
 ![image](https://user-images.githubusercontent.com/26429514/208431290-57925fbc-dd92-4830-982e-1c4f791d94ae.png)
 
+# Manual Start
+The process tree is launched during MemprocFS-Analyzer's workflow. If you would like to launch it separately you can simply tun the command `<MemProcFS-analyzer-dir>\Get-ProcessTree\Get-ProcessTree.ps1 -CSVPath <path-to-proc.csv>`.
+
+Using the additional command line parameters you are also able to customize most of the alert messages to your own liking by passing your own parameters and therefore overwriting the default lists. For that, take a look at `Get-Help Get-ProcessTree.ps1`
